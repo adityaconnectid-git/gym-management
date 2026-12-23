@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-obsidian: #09090b;
+  --color-charcoal: #111113;
+  --color-carbon: #18181b;
+  --color-blaze: #ea580c;
+  --color-blaze-bright: #f97316;
+  --color-alabaster: #fafafa;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-obsidian, #09090b);
+    color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-obsidian, #09090b);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
+
+/* Premium Orange Gradient CTA Button with hover lift, glow & micro-shimmer */
+.btn-orange-glow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-blaze-bright, #fb923c) 0%,
+    var(--color-blaze, #ea580c) 60%,
+    #c2410c 100%
+  );
+  color: #ffffff;
+  box-shadow:
+    0 6px 20px -6px rgba(234, 88, 12, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 220ms ease;
+}
+
+.btn-orange-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-orange-glow:hover {
+  box-shadow:
+    0 14px 34px -6px rgba(249, 115, 22, 0.65),
+    0 0 0 1px rgba(251, 146, 60, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+}
+
+.btn-orange-glow:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-orange-glow:active {
+  filter: brightness(0.96);
+}
+
+/* Clear Frosted Glass Secondary Button (no nested backdrop-filter to prevent scroll jitter) */
+.btn-glass {
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(249, 115, 22, 0.55);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+.btn-glass:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle moving cinematic gradient lighting over the hero video */
+@keyframes heroAmbientDrift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.48;
+  }
+  50% {
+    transform: translate3d(6%, 4%, 0) scale(1.12);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+    opacity: 0.48;
+  }
+}
+
+@keyframes heroAmbientDriftReverse {
+  0% {
+    transform: translate3d(5%, 3%, 0) scale(1.06);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(-5%, -3%, 0) scale(0.96);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(5%, 3%, 0) scale(1.06);
+    opacity: 0.32;
+  }
+}
+
+.hero-light-primary {
+  animation: heroAmbientDrift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-light-secondary {
+  animation: heroAmbientDriftReverse 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light-primary,
+  .hero-light-secondary {
+    animation: none;
+  }
+  .btn-orange-glow::after {
+    display: none;
+  }
+}
+
+/* Subtle range slider styling for BMI calculator and Admin scrim control */
+input[type="range"].vantage-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].vantage-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+}
+
+input[type="range"].vantage-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.5);
+  margin-top: -6.5px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].vantage-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+input[type="range"].vantage-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.5);
+}

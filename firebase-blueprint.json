@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/app role and membership metadata for an authenticated user (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["developer", "admin", "trainer", "member"] },
+        "membershipTier": { "type": "string", "enum": ["essential", "performance", "founders", "none"] },
+        "assignedTrainerId": { "type": "string", "maxLength": 128 },
+        "activeStatus": { "type": "string", "enum": ["active", "frozen", "expired"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "membershipTier", "activeStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated personally identifiable information for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "memberCode": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "memberCode", "createdAt", "updatedAt"]
+    },
+    "DeveloperBrandConfig": {
+      "title": "DeveloperBrandConfig",
+      "description": "Developer-locked gym name, logo, and global branding configuration.",
+      "type": "object",
+      "properties": {
+        "gymName": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 96 },
+        "logoVariant": { "type": "string", "enum": ["vantage-chevron", "vantage-monolith", "vantage-pulse"] },
+        "cityLabel": { "type": "string", "maxLength": 80 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gymName", "fullName", "logoVariant", "updatedBy", "updatedAt"]
+    },
+    "DeveloperSiteConfig": {
+      "title": "DeveloperSiteConfig",
+      "description": "Developer-exclusive full 16-section site configuration JSON payload.",
+      "type": "object",
+      "properties": {
+        "configJson": { "type": "string", "minLength": 2, "maxLength": 16000 },
+        "version": { "type": "number" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configJson", "version", "updatedBy", "updatedAt"]
+    },
+    "HeroSiteContent": {
+      "title": "HeroSiteContent",
+      "description": "Admin-editable hero video, copy, and offer banner configuration.",
+      "type": "object",
+      "properties": {
+        "videoUrl": { "type": "string", "maxLength": 600 },
+        "sourceLabel": { "type": "string", "maxLength": 120 },
+        "heading": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 360 },
+        "scrimOpacity": { "type": "number" },
+        "autoPlay": { "type": "boolean" },
+        "offerBanner": { "type": "string", "maxLength": 180 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoUrl", "heading", "scrimOpacity", "autoPlay", "updatedBy", "updatedAt"]
+    },
+    "WorkoutPlan": {
+      "title": "WorkoutPlan",
+      "description": "Trainer-managed workout programming assigned to a member.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "trainerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "focus": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["active", "completed", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "trainerUid", "title", "focus", "status", "createdAt", "updatedAt"]
+    },
+    "DietPlan": {
+      "title": "DietPlan",
+      "description": "Trainer-managed daily nutrition macros and meal plan.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "trainerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dailyCalories": { "type": "number" },
+        "proteinG": { "type": "number" },
+        "carbsG": { "type": "number" },
+        "fatsG": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "trainerUid", "title", "dailyCalories", "proteinG", "carbsG", "fatsG", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily check-in attendance record for a member.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "sessionType": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "recordedBy", "dateKey", "sessionType", "createdAt"]
+    },
+    "ProgressLog": {
+      "title": "ProgressLog",
+      "description": "Strength and body composition progress tracking point.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "dateKey": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "weightKg": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "squatKg": { "type": "number" },
+        "benchKg": { "type": "number" },
+        "deadliftKg": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "recordedBy", "dateKey", "weightKg", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Club announcement or direct member notification.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "enum": ["announcement", "offer", "training", "billing"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "body", "category", "createdBy", "createdAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Membership billing invoice record compatible with Razorpay webhooks.",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "planName": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "annual"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "INR"] },
+        "status": { "type": "string", "enum": ["paid", "pending", "refunded"] },
+        "provider": { "type": "string", "enum": ["manual", "razorpay"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUid", "invoiceNumber", "planName", "billingCycle", "amount", "currency", "status", "provider", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Admin-managed editorial training and nutrition article.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 48 },
+        "excerpt": { "type": "string", "maxLength": 300 },
+        "readTime": { "type": "string", "maxLength": 24 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "excerpt", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Public tour or membership contact form submission.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "interest": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "contacted", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "interest", "status", "createdAt"]
+    },
+    "GymClient": {
+      "title": "GymClient",
+      "description": "Admin-managed client membership record with expiry tracking and trainer assignment.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "membershipTier": { "type": "string", "enum": ["essential", "performance", "founders"] },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "expiryDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "assignedTrainerId": { "type": "string", "maxLength": 128 },
+        "assignedTrainerName": { "type": "string", "maxLength": 100 },
+        "assignedTrainerEmail": { "type": "string", "maxLength": 180 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "lastReminderAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "membershipTier", "startDate", "expiryDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "GymTrainer": {
+      "title": "GymTrainer",
+      "description": "Admin-managed trainer profile directory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "specialty": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "linkedUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "specialty", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Developer-exclusive record of emails designated for Admin assignment.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "displayLabel": { "type": "string", "maxLength": 100 },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayLabel", "assignedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Role and membership metadata (zero PII)."
+    },
+    "/usersPrivate/{userId}": {
+      "schema": { "$ref": "UserPrivate" },
+      "description": "Owner- or Admin-only private PII."
+    },
+    "/developerConfig/{configId}": {
+      "schema": { "$ref": "DeveloperBrandConfig" },
+      "description": "Developer-locked brand configuration (/developerConfig/brand) and full site configuration (/developerConfig/site)."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "HeroSiteContent" },
+      "description": "Admin-managed landing page hero video, copy, and offers."
+    },
+    "/workouts/{workoutId}": {
+      "schema": { "$ref": "WorkoutPlan" },
+      "description": "Trainer-assigned workout plans."
+    },
+    "/diets/{dietId}": {
+      "schema": { "$ref": "DietPlan" },
+      "description": "Trainer-assigned nutrition and diet plans."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "AttendanceRecord" },
+      "description": "Member check-in attendance logs."
+    },
+    "/progressLogs/{logId}": {
+      "schema": { "$ref": "ProgressLog" },
+      "description": "Member strength and body composition telemetry."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "NotificationItem" },
+      "description": "Club announcements and targeted member alerts."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "Invoice" },
+      "description": "Membership billing invoices."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "BlogPost" },
+      "description": "Published training and recovery articles."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "Inquiry" },
+      "description": "Public tour and membership inquiries."
+    },
+    "/gymClients/{clientId}": {
+      "schema": { "$ref": "GymClient" },
+      "description": "Admin-managed client directory with expiry tracking and trainer assignments."
+    },
+    "/gymTrainers/{trainerId}": {
+      "schema": { "$ref": "GymTrainer" },
+      "description": "Admin-managed trainer directory."
+    },
+    "/adminInvites/{inviteId}": {
+      "schema": { "$ref": "AdminInvite" },
+      "description": "Developer-exclusive Admin email designation records."
+    }
+  }
+}

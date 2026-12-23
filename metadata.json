@@ -1,0 +1,6 @@
+{
+  "name": "Vantage Athletic Club",
+  "description": "Luxury performance gym landing page and club foundation featuring an editable looping hero video, developer-locked brand identity, memberships, coaching roster, facility gallery, interactive BMI calculator, FAQ, and private tour booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
